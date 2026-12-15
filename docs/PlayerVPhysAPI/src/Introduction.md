@@ -1,7 +1,7 @@
 # Player Verlet Physics API
 
 <p align="center">
-  <img src="../images/vphys_player_logo.png" alt="Player VPhys Logo" width="200">
+  <img src="images/vphys_player_logo.png" alt="Player VPhys Logo" width="200">
 </p>
 
 Welcome to the official guide for the **Player Verlet Physics API** (**Player VPhys** for short).
