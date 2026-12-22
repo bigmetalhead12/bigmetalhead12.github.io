@@ -1,10 +1,9 @@
 # Walkthrough 3: Overcoat 
-
 In this walkthrough, you will set up a physics actor with **21 vertical chains sharing one single root limb**, attached to the player model's torso (`PLAYER_LIMB_TORSO`).
 
 Compared to the two-chain belt strap hooks in Walkthrough 2, this example has many more chains and sets them up differently: instead of hanging down the back of the player model in one direction, the 21 chains wrap all the way around the waist and legs (from the front-left opening, around the left hip, across the back, around the right hip, to the front-right opening). Because there are 196 limbs across 21 chains, filling out the enums and offset arrays is more tedious, but the underlying code structure is the exact same pattern used in Walkthroughs 1 and 2.
 
-Compared to the belt strap hooks in Walkthrough 2, this example introduces five new features of Player VPhys:
+This walkthrough introduces five new features of Player VPhys:
 - Per-chain outward directions (`cloth_chains`): Because the chains surround the waist and legs rather than only hanging off the back, each chain sets its own outward direction (forward, left, backward, or right) so it bends away from the body instead of clipping inward into the legs.
 - Sideways cloth connections (`PhysSideConnection`): This ties neighboring chains together row by row (160 lateral connections in total) so the 21 chains move as one continuous sheet of cloth instead of 21 separate strips, while leaving the front opening untied.
 - Substeps with interpolated colliders (`OVERCOAT_SUBSTEPS`): The substeps feature splits each frame into 3 physics substeps and smoothly moves all 8 sphere colliders between frames so fast leg swings do not pass through the cloth. Considering that Majora's Mask is a 20 FPS game, having 3 physics substeps in each frame would make the physics be like the one in a 60 FPS environment.
@@ -17,7 +16,6 @@ Compared to the belt strap hooks in Walkthrough 2, this example introduces five 
 
 
 ## Step 0: Check your Fast64 export (e.g. `gOvercoatSkel.h` and `gOvercoatSkel.c` for Jackie)
-
 Open the `.h` and `.c` files that Fast64 exported for your multi-chained cloth model (in Jackie's case, `gOvercoatSkel.h` and `gOvercoatSkel.c`).
 
 Notice how all 21 chains live under one shared root limb (`ROOTLIMB`). In Jackie's export, the chains are listed sequentially in three groups:
@@ -27,7 +25,6 @@ Notice how all 21 chains live under one shared root limb (`ROOTLIMB`). In Jackie
 
 From your generated files, you need:
 1. **The skeleton symbol and limb count** from your generated `.h` file (in Jackie's case, `gOvercoatSkel.h`):
-
 ```c
 extern FlexSkeletonHeader gOvercoatSkel;
 #define GOVERCOATSKEL_GOVERCOATSKEL_ROOTLIMB_POS_LIMB 0
@@ -55,7 +52,6 @@ StandardLimb gOvercoatSkelLimb_011 = { { 0, 0, -224 },     12, 255, ... }; // Le
 Notice how each chain's first (`A`) limb has a different `{ x, y, z }` offset around the waist (for example, `{ 0, -32, -319 }` in the back, `{ -144, -32, 317 }` at the front-left opening, and `{ 395, -32, -44 }` at the outer left hip), while every limb below `A` hangs downward along -Z (`{ 0, 0, -224 }`). Player VPhys uses these offsets both for bone lengths and to compute the resting width between neighboring chains.
 
 ## Step 1: Create your new physics actor's `.h` file (e.g. `z_overcoat.h` for Jackie)
-
 Create your physics actor's `.h` file and place them in your project's `src` directory (in Jackie's case, it's `src/z_overcoat.h`). `z_overcoat.h` follows the exact same layout as `z_beltStrapHook.h`, with two notable additions in the Overcoat struct:
 - `prevSpheres` and `targetSpheres` arrays so Player VPhys can interpolate the colliders across substeps.
 - `pendingResetPreset` for handling different types of resets for different animations.
@@ -165,7 +161,6 @@ u8 Overcoat_IsSpinAttackCanceling(Player* player);
 > Help: If you're using Jackie's overcoat as a direct reference for your project, be sure to replace `gOvercoatSkel.h` and `GOVERCOATSKEL_NUM_LIMBS` with your Fast64 header and limb count, and add or remove entries in `OvercoatBodyPart` and `Overcoat_BoneIndex` to match how many bones your model's chain has.
 
 ## Step 2: Configure physics, offsets, and colliders in your new multi-chain physics actor's `.c` file (e.g. `z_overcoat.c` for Jackie)
-
 Create your physics actor's `.c` file and place it in your project's `src` directory (in Jackie's case, this is `src/z_overcoat`).c`. At this point, you should be taking Fast64 joint offsets from `gOvercoatSkel.c`.
 
 In your `.c` file, you should start with your includes, macros, and Fast64 joint offsets.
@@ -278,7 +273,6 @@ static PhysSideConnection overcoat_sideConnections[OVERCOAT_SIDE_CONNECTION_COUN
 ```
 
 ## Step 3: Set up conditional colliders, capsule pairs, rotation presets, and `PhysObjectDef`
-
 In Walkthroughs 1 and 2, every collider used `PHYS_COLLIDER_CONSTANT`, meaning each sphere stayed active with the same offset and radius across every animation. On a wrap-around cloth model that surrounds the player model's waist and legs, a single fixed collider layout is not always enough, as certain animations (like riding Epona, rolling, or spinning) move the player model's limbs into extreme poses where a fixed collider can pinch the cloth or let phys limbs of the physics actor clip through.
 
 To handle this exceptional case, Player VPhys supports three conditional collider behaviors alongside `PHYS_COLLIDER_CONSTANT`:
@@ -463,7 +457,6 @@ static const PhysObjectDef overcoat_physDef = {
 ```
 
 ## Step 4: Register and spawn the custom actor
-
 Use ProxySaw's Custom Actor API to register your actor's profile (in Jackie's case, `Overcoat_Profile`) on startup, then spawn your actor whenever the player initializes.
 
 ```c
@@ -498,7 +491,6 @@ RECOMP_HOOK("Player_Init") void Overcoat_on_player_init(Actor* thisx, PlayState*
 ```
 
 ## Step 5: Hook Player_Draw and update/reset your physics object
-
 In your actor's `Init` function (in Jackie's case, `Overcoat_Init`), connect your struct's backing arrays to `this->physics`, initialize the Fast64 Flex Skeleton, and call Player VPhys's setup functions.
 
 Unlike in the first two walkthroughs, however, there are two other things to note for the overcoat actor specifically. Inside your actor's `Init` function, a multi-chain actor wires up two extra sets of fields on `this->physics`:
@@ -580,7 +572,6 @@ void Overcoat_Destroy(Actor* thisx, PlayState* play) {
 ```
 
 ## Step 6: Hook `Player_Draw` to capture and solve every frame
-
 The `Player_Draw` and `Player_PostLimbDrawGameplay` hooks in here work the exact same way as in Walkthroughs 1 and 2. Inside your actor's Update function, a wrap-around cloth model typically needs more than a single basic reset check because sudden full-body animations can leave the cloth wrapped around the legs. 
 
 Player VPhys supports three reset patterns you can combine as needed:
@@ -679,7 +670,6 @@ void Overcoat_Update(Actor* thisx, PlayState* play) {
 > Note: For some of the functions omitted from this block, you can copy the functions directly from [z_overcoat.c](https://github.com/bigmetalhead12/MMJackieModRedux/blob/main/src/z_overcoat.c) in Jackie Mod Redux.
 
 ## Step 7: Update and render
-
 Just like in Walkthroughs 1 and 2, run the physics update and draw your skeleton inside `RECOMP_HOOK_RETURN("Player_Draw")` (leaving the actor's own `Draw` function empty so the cloth model still renders during Song of Time cutscenes). If your actor uses `pendingResetPreset` in Step 6, check `frameResult` right after `PhysObject_UpdatePose()`. Once `PhysObject_UpdatePose()` returns `PHYS_OBJECT_FRAME_RESET_AND_SOLVED`, set `this->pendingResetPreset = NULL` so the pending reset preset does not keep overriding normal rotation limits on later frames.
 
 In Jackie's case, `main_Draw_Overcoat_with_Physics` runs the overcoat's physics update, clears `pendingResetPreset` after a reset succeeds, and draws the skeleton with `CustomPlayerActor_DrawFlexOpa` like this:

@@ -3,7 +3,6 @@
 In this walkthrough, you will set up a physics actor with **two independent chains sharing one single root limb**, attached to the player model's torso (`PLAYER_LIMB_TORSO`).
 
 Compared to the single-chain ponytail in Walkthrough 1, this example introduces four new features of **Player VPhys**:
-
 - **Two chains on one shared root:** A left strap chain and a right strap chain that both branch out from the same root limb that is attached to the player model's torso limb.
 - **Loose/hanging attachment (`PHYS_FIRST_BONE_ROTATE_XY`):** Lets the top bone of each chain pivot freely on X and Y axes like a hanging strap or chain, rather than a stationary attachment holding a fixed base angle.
 - **Multi-sphere capsule colliders:** Connects two separate thigh spheres into a single capsule collider across the legs alongside a torso sphere collider.
@@ -12,7 +11,6 @@ Compared to the single-chain ponytail in Walkthrough 1, this example introduces 
 > **Source Reference:** Every code example on this page is adapted directly from [`z_beltStrapHook.h`](https://github.com/bigmetalhead12/MMJackieModRedux/blob/main/src/z_beltStrapHook.h) and [`z_beltStrapHook.c`](https://github.com/bigmetalhead12/MMJackieModRedux/blob/main/src/z_beltStrapHook.c) in *Jackie Mod Redux*, which was updated to use the standalone [`player_vphys_api.h`](https://github.com/bigmetalhead12/MMPlayerVerletPhysAPI/blob/main/include_in_dependents/player_vphys_api.h) header. The overall file structure and hook order match `z_beltStrapHook.c` directly.
 
 ## Step 0: Check your Fast64 export (e.g. `gBeltStrapHookSkel.h` and `gBeltStrapHookSkel.c` for Jackie)
-
 Open the `.h` and `.c` files that Fast64 exported for your multi-chain model (in Jackie's case, `gBeltStrapHookSkel.h` and `gBeltStrapHookSkel.c`).
 
 Notice how **both chains live under one shared root limb** (`ROOTLIMB`), with all left-chain limbs listed sequentially first (`LEFTLIMB1`-`LEFTLIMB11`), followed immediately by all right-chain limbs (`RIGHTLIMB1`-`RIGHTLIMB11`).
@@ -63,7 +61,6 @@ StandardLimb gBeltStrapHookSkelLimb_022 = { { 0, 0, -252 }, 255, 255, ... };
 Keeping each chain's limbs in unbroken order in Blender/Fast64 lets Player VPhys walk each chain cleanly using just its starting limb index and limb count.
 
 ## Step 1: Create your new physics actor's `.h` file (e.g. `z_beltStrapHook.h` for Jackie)
-
 Create your physics actor's `.h` file in your project's `src` directory (in Jackie's case, it's `src/z_beltStrapHook.h`). Because this actor has 2 chains (11 limbs each) sharing 1 root limb, it defines 23 physics limbs (`BELTSTRAPHOOK_BODYPART_MAX`) and 22 physics bones (`BELTSTRAPHOOK_BONE_MAX`, 11 per chain).
 
 ```c
@@ -189,7 +186,6 @@ u8 BeltStrapHook_IsInFirstPerson(PlayState* play, Player* player);
 > Help: If you're using Jackie's belt strap hook as a direct reference for your project, be sure to replace `gBeltStrapHookSkel.h` and `GBELTSTRAPHOOKSKEL_NUM_LIMBS` with your Fast64 header and limb count, and add or remove entries in `BeltStrapHookBodyPart` and `BeltStrapHook_BoneIndex` to match how many bones your model's chain has.
 
 ## Step 2: Configure physics, offsets, and colliders in your new multi-chain physics actor's `.c` file (e.g. `z_beltStrapHook.c` for Jackie)
-
 Create your physics actor's `.c` file and place it in your project's `src` directory (in Jackie's case, this is `src/z_beltStrapHook.c`). At this point, you should be taking Fast64 joint offsets. When doing this on a model with 2 chains (like Jackie's belt strap hook), notice how `LEFTLIMB1` (`{ 174, -34, -364 }`) and `RIGHTLIMB1` (`{ -174, -34, -364 }`) mirror each other on the X-axis so both chains start on opposite sides of the same shared root limb on the torso.
 
 In your `.c` file, you should start with your includes, macros, and Fast64 joint offsets.
@@ -345,7 +341,6 @@ static PhysSphereCollider* beltStrapHook_potentialCapsulePairs[][2] = {
 ```
 
 ## Step 3: Set your animation-based rotation presets in your `PhysObjectDef`
-
 After this and before finishing setting up your `PhysObjectDef`, you can define the animation-based chain rotation presets and then insert a package of them into your `PhysObjectDef`. Observe closely at these parts in `PhysObjectDef` here that differ from the ponytail example.
 - `.playerAttachmentLimb` = `PLAYER_LIMB_TORSO`
 - `.rootXOffset` = `-16384` and `.negateRootZ = 1` (aligns the shared root with the torso limb's matrix orientation)
@@ -420,7 +415,6 @@ static const PhysObjectDef beltStrapHook_physDef = {
 ```
 
 ## Step 4: Register and spawn the custom actor
-
 Use ProxySaw's Custom Actor API to register your actor's profile (in Jackie's case, `BeltStrapHook_Profile`) on startup, then spawn your actor whenever the player initializes.
 
 ```c
@@ -455,7 +449,6 @@ RECOMP_HOOK("Player_Init") void BeltStrapHook_on_player_init(Actor* thisx, PlayS
 ```
 
 ## Step 5: Initialize, update, and reset your physics object
-
 In your actor's `Init` function (in Jackie's case, `BeltStrapHook_Init`), connect your struct's backing arrays to `this->physics`, initialize the Fast64 Flex Skeleton, and call Player VPhys's setup functions:
 
 ```c

@@ -1,15 +1,12 @@
 # Walkthrough 1: Ponytail (Single Chain)
-
 In this walkthrough, you will set up a single-chain physics actor attached to the player model's head (`PLAYER_LIMB_HEAD`) with a constant neck collider. This is the simplest setup in **Player VPhys** and works well for ponytails, braids, scarves, ribbons, or tails.
 
 > **Source Reference:** Every code example on this page is adapted directly from Jackie's [`z_ponytail.h`](https://github.com/bigmetalhead12/MMJackieModRedux/blob/main/src/z_ponytail.h) and [`z_ponytail.c`](https://github.com/bigmetalhead12/MMJackieModRedux/blob/main/src/z_ponytail.c) in *Jackie Mod Redux*, which was updated to use the standalone [`player_vphys_api.h`](https://github.com/bigmetalhead12/MMPlayerVerletPhysAPI/blob/main/include_in_dependents/player_vphys_api.h) header. The overall file structure and hook order match `z_ponytail.c` directly.
 
 ## Step 0: Check your Fast64 export (e.g. `gPonytailSkel.h` and `gPonytailSkel.c` for Jackie)
-
 Before writing any C code, open the `.h` and `.c` files that Fast64 exported for your single chain model (in Jackie's case, `gPonytailSkel.h` and `gPonytailSkel.c`). You need two things from those files:
 
 1. **The skeleton symbol and limb count** from your generated `.h` file (in Jackie's case, `gPonytailSkel.h`):
-
 ```c
 extern FlexSkeletonHeader gPonytailSkel;
 #define GPONYTAILSKEL_GPONYTAILROOTLIMB_POS_LIMB 0
@@ -23,7 +20,6 @@ extern FlexSkeletonHeader gPonytailSkel;
 ```
 
 2. The `StandardLimb` joint offsets from your generated `.c` file (in Jackie's case, `gPonytailSkel.c`):
-
 ```c
 StandardLimb gPonytailSkelLimb_000 = { { 0, 266, -293 }, 1, 255, ... };
 StandardLimb gPonytailSkelLimb_001 = { { 0, 157, -340 }, 2, 255, ... };
@@ -129,7 +125,6 @@ u8 Ponytail_IsInFirstPerson(PlayState* play, Player* player);
 > Help: If you're using Jackie's ponytail as a direct reference for your project, be sure to replace `gPonytailSkel.h` and `GPONYTAILSKEL_NUM_LIMBS` with your Fast64 header and limb count, and add or remove entries in `PonytailBodyPart` and `PonytailBoneIndex` to match how many bones your model's chain has.
 
 ## Step 2: Configure physics, offsets, and colliders in your new single-chain physics actor's `.c` file (e.g. `z_ponytail.c` for Jackie)
-
 Create your physics actor's `.c` file in your project's `src` directory (in Jackie's case, this is `src/z_ponytail.c`). In your `.c` file, start with the includes and tuning macros.
 
 ```c
@@ -257,7 +252,6 @@ Notice `firstBoneRotation = PHYS_FIRST_BONE_ROTATE_FROM_PINNED`. This keeps the 
 
 
 ## Step 3: Register and spawn the custom actor
-
 Use ProxySaw's Custom Actor API to register your actor's profile (in Jackie's case, `Ponytail_Profile`) on startup, then spawn your actor whenever the player initializes.
 
 ```c
@@ -292,7 +286,6 @@ RECOMP_HOOK("Player_Init") void Ponytail_on_player_init(Actor* thisx, PlayState*
 ```
 
 ## Step 4: Initialize, update, and reset your physics object
-
 In your actor's `Init` function (in Jackie's case, `Ponytail_Init`), connect your struct's backing arrays to `this->physics`, initialize the Fast64 Flex Skeleton, and then call Player VPhys API's setup functions:
 
 ```c
@@ -386,7 +379,6 @@ void Ponytail_Update(Actor* thisx, PlayState* play) {
 > Note: For the full first-person camera distance check and Giant's Mask scale reset, you can copy the code of `Ponytail_IsInFirstPerson` and the Giant's Mask check directly from [`z_ponytail.c`](https://github.com/bigmetalhead12/MMJackieModRedux/blob/main/src/z_ponytail.c) in the Jackie Redux Mod.
 
 ## Step 5: Hook `Player_Draw` to capture, solve, and render
-
 Player VPhys uses three hooks around `Player_Draw` so your single-chain physics actor always has the exact head position and collider coordinates from the current frame (example from Jackie's [`z_ponytail.c`](https://github.com/bigmetalhead12/MMJackieModRedux/blob/main/src/z_ponytail.c)):
 
 ```c
