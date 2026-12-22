@@ -37,7 +37,7 @@ In Jackie's `gPonytailSkel.c`, those `{ x, y, z }` numbers (e.g. `{ 0, 157, -340
 
 ## Step 1: Create your new single-chain physics actor's `.h` file (e.g. `z_ponytail.h` for Jackie)
 
-Create your physics actor's `.h` file in your project's `src` directory. In Jackie's case, this is `src/z_ponytail.h`. This header defines:
+Create your physics actor's `.h` file in your project's `src` directory (in Jackie's case, this is `src/z_ponytail.h`). This header defines:
 - How many chains and colliders this actor uses.
 - Enums indexing every physics limb (e.g. `PonytailBodyPart` for Jackie) and every bone connecting two limbs (e.g. `PonytailBoneIndex` for Jackie).
 - The custom actor struct (e.g. `Ponytail` for Jackie), including the `PhysObject` and its backing arrays.
@@ -130,7 +130,7 @@ u8 Ponytail_IsInFirstPerson(PlayState* play, Player* player);
 
 ## Step 2: Configure physics, offsets, and colliders in your new single-chain physics actor's `.c` file (e.g. `z_ponytail.c` for Jackie)
 
-Create your physics actor's `.c` file in your project's `src` directory. In Jackie's case, this is `src/z_ponytail.c`. In your `.c` file, start with the includes and tuning macros.
+Create your physics actor's `.c` file in your project's `src` directory (in Jackie's case, this is `src/z_ponytail.c`). In your `.c` file, start with the includes and tuning macros.
 
 ```c
 #include "z_ponytail.h"

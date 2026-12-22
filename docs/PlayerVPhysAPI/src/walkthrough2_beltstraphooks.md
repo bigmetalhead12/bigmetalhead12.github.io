@@ -64,7 +64,7 @@ Keeping each chain's limbs in unbroken order in Blender/Fast64 lets Player VPhys
 
 ## Step 1: Create your new physics actor's `.h` file (e.g. `z_beltStrapHook.h` for Jackie)
 
-Create your physics actor's `.h` file in your project's `src` directory. In Jackie's case, it's `src/z_beltStrapHook.h`. Because this actor has 2 chains (11 limbs each) sharing 1 root limb, it defines 23 physics limbs (`BELTSTRAPHOOK_BODYPART_MAX`) and 22 physics bones (`BELTSTRAPHOOK_BONE_MAX`, 11 per chain).
+Create your physics actor's `.h` file in your project's `src` directory (in Jackie's case, it's `src/z_beltStrapHook.h`). Because this actor has 2 chains (11 limbs each) sharing 1 root limb, it defines 23 physics limbs (`BELTSTRAPHOOK_BODYPART_MAX`) and 22 physics bones (`BELTSTRAPHOOK_BONE_MAX`, 11 per chain).
 
 ```c
 #ifndef Z_BELTSTRAPHOOK_H
@@ -190,7 +190,7 @@ u8 BeltStrapHook_IsInFirstPerson(PlayState* play, Player* player);
 
 ## Step 2: Configure physics, offsets, and colliders in your new multi-chain physics actor's `.c` file (e.g. `z_beltStrapHook.c` for Jackie)
 
-Create your physics actor's `.c` file in your project's `src` directory. In Jackie's case, this is `src/z_beltStrapHook.c`. At this point, you should be taking Fast64 joint offsets. When doing this on a model with 2 chains (like Jackie's belt strap hook), notice how `LEFTLIMB1` (`{ 174, -34, -364 }`) and `RIGHTLIMB1` (`{ -174, -34, -364 }`) mirror each other on the X-axis so both chains start on opposite sides of the same shared root limb on the torso.
+Create your physics actor's `.c` file and place it in your project's `src` directory (in Jackie's case, this is `src/z_beltStrapHook.c`). At this point, you should be taking Fast64 joint offsets. When doing this on a model with 2 chains (like Jackie's belt strap hook), notice how `LEFTLIMB1` (`{ 174, -34, -364 }`) and `RIGHTLIMB1` (`{ -174, -34, -364 }`) mirror each other on the X-axis so both chains start on opposite sides of the same shared root limb on the torso.
 
 In your `.c` file, you should start with your includes, macros, and Fast64 joint offsets.
 

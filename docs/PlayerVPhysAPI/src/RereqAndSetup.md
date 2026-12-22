@@ -28,7 +28,7 @@ Players will need both API mods installed in *Majora's Mask: Recompiled*:
 
 To let your C code call functions from both APIs, place their public header files inside your mod's `include/` folder:
 
-- `player_vphys_api.h` (from the Player VPhys API)
+- `player_vphys_api.h` (from the Player VPhys API's [`include_in_dependents` folder](https://github.com/bigmetalhead12/MMPlayerVerletPhysAPI/blob/main/include_in_dependents/player_vphys_api.h))
 - `proxymm_custom_actor.h` (from [ProxySaw's Custom Actor API codebase](https://github.com/garrettjoecox/ProxyMM_RecompMods/blob/main/include/proxymm_custom_actor.h))
 
 Your project folder should look similar to this:
@@ -41,7 +41,7 @@ YourPlayerMod/
 │   ├── player_vphys_api.h
 │   └── proxymm_custom_actor.h
 └── src/
-    └── (your character and custom actor .c / .h files)
+    └── (your character and custom actor (.c/.h) files)
 ```
 
 ## Step 3: Add Both Dependencies to `mod.toml`

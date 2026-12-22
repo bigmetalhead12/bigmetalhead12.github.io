@@ -56,7 +56,7 @@ Notice how each chain's first (`A`) limb has a different `{ x, y, z }` offset ar
 
 ## Step 1: Create your new physics actor's `.h` file (e.g. `z_overcoat.h` for Jackie)
 
-Create your physics actor's `.h` file in your project's `src` directory. In Jackie’s case, it’s `src/z_overcoat.h`. `z_overcoat.h` follows the exact same layout as `z_beltStrapHook.h`, with two notable additions in the Overcoat struct:
+Create your physics actor's `.h` file and place them in your project's `src` directory (in Jackie's case, it's `src/z_overcoat.h`). `z_overcoat.h` follows the exact same layout as `z_beltStrapHook.h`, with two notable additions in the Overcoat struct:
 - `prevSpheres` and `targetSpheres` arrays so Player VPhys can interpolate the colliders across substeps.
 - `pendingResetPreset` for handling different types of resets for different animations.
 
@@ -166,7 +166,7 @@ u8 Overcoat_IsSpinAttackCanceling(Player* player);
 
 ## Step 2: Configure physics, offsets, and colliders in your new multi-chain physics actor's `.c` file (e.g. `z_overcoat.c` for Jackie)
 
-Create your physics actor's `.c` file in your project's `src` directory. In Jackie's case, this is `src/z_overcoat.c`. At this point, you should be taking Fast64 joint offsets from `gOvercoatSkel.c`.
+Create your physics actor's `.c` file and place it in your project's `src` directory (in Jackie's case, this is `src/z_overcoat`).c`. At this point, you should be taking Fast64 joint offsets from `gOvercoatSkel.c`.
 
 In your `.c` file, you should start with your includes, macros, and Fast64 joint offsets.
 
