@@ -8,3 +8,4 @@
     - [Walkthrough 1 - Ponytail](./walkthrough1_ponytail.md)
     - [Walkthrough 2 - Belt Strap Hooks](./walkthrough2_beltstraphooks.md)
     - [Walkthrough 3 - Overcoat](./walkthrough3_overcoat.md)
+- [Conclusion](./conclusion.md)

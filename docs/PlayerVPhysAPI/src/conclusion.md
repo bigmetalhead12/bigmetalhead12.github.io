@@ -1,0 +1,3 @@
+# Conclusion
+
+This documentation along with the [**Jackie Mod Redux**](https://github.com/bigmetalhead12/MMJackieModRedux) should provide some info on how you can add Verlet physics to your own *Majora's Mask: Recompiled* player model. However, considering how extensive this system is, using it can be pretty daunting at first. If you have any questions or face any limitations with the tool, feel free to leave a comment at Player VPhys API's [**Issues page**](https://github.com/bigmetalhead12/MMPlayerVerletPhysAPI/issues).
