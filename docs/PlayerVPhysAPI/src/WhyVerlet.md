@@ -23,7 +23,7 @@ Here are some of the most notable physics systems that can be used in a game cod
 
 - **Position-Based and Bone-Chain Solvers (Verlet, PBD, etc.):** Instead of relying on stiff spring forces, these methods directly adjust point positions to keep lengths and collisions valid. They are cheap, effective, and easy to tie to a player model's skeleton.
 <div style="text-align: center;">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/-GWTDhOQU6M" title="Spring-Mass System Explanation" frameborder="0" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/-GWTDhOQU6M" title="Verlet Integration Explanation" frameborder="0" allowfullscreen></iframe>
 </div>
 
 ## Why Adding Physics to Ocarina of Time and Majora's Mask Was Difficult
