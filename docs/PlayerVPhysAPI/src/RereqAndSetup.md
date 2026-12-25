@@ -5,7 +5,7 @@ Before you rig a physics model or write any actor code, make sure your tools, mo
 Make sure you have the following installed and working on your setup:
 
 - **[Majora's Mask: Recompiled](https://github.com/Zelda64Recomp/Zelda64Recomp/releases/tag/v1.2.2)** (v1.2.2 or newer)
-- **Blender** with the [MM branch of Fast64](https://github.com/Yanis002/fast64/tree/mm_dev) installed
+- **Blender** with the [Fast64 tool](https://github.com/Fast-64/fast64) installed
 - **A working player model mod project** based on [MMRecompModTemplate](https://github.com/Zelda64Recomp/MMRecompModTemplate) (with `make` and `RecompModTool` already able to compile a `.nrm` file)
 
 ## Required Mod Dependencies

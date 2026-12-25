@@ -16,7 +16,7 @@ Normally, if you want to create a new player model that replaces Link, your mode
 ## 2. Custom Actors with Unique Skeletons, Fast64, and the Physics Skeleton Approach
 One approach to get a new player model start working with additional physics-driven parts (e.g. long hair, coat, or loose accessory) before implementing any physics-based math is to get used to using two types of tools:
 
-- **[MM-Branch of Fast64 (Blender)](https://github.com/Yanis002/fast64/tree/mm_dev):** Lets you model and rig a custom mesh (such as a ponytail, overcoat, or hanging strap) with a skeleton of your making in Blender and export it as a Zelda64 `FlexSkeletonHeader` in `.c` and `.h` files.
+- **[MM-Branch of Fast64 (Blender)](https://github.com/Fast-64/fast64):** Lets you model and rig a custom mesh (such as a ponytail, overcoat, or hanging strap) with a skeleton of your making in Blender and export it as a Zelda64 `FlexSkeletonHeader` in `.c` and `.h` files.
 - **[ProxySaw's Custom Actor API](https://thunderstore.io/c/zelda-64-recompiled/p/ProxyMM/CustomActor/) (`ProxyMM_CustomActor`):** Lets your *Majora's Mask: Recompiled* player model mod register and spawn that exported skeleton as its own custom actor in-game.
 
 Once that custom actor exists in the game world, it needs something to tell its limbs how to move. Instead of playing a pre-made keyframe animation, you pair the visible Fast64 skeleton with an invisible **physics skeleton**:

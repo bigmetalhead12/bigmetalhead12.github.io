@@ -12,7 +12,7 @@ Normally, parts of a custom player model like ponytails, capes, coats, scarves, 
 As this is an **API mod**, you do not have to write or maintain a physics engine inside your own player model mod. You simply have to install the Player VPhys API mod in your Majora's Mask: Recomp client, and your mod should interact with it to run all the physics for you.
 
 ## Who Is This Made For?
-This API was built for **Zelda64 player modelers** who use the [MM branch for the Fast64 tool](https://github.com/Yanis002/fast64/tree/mm_dev). 
+This API was built for **Zelda64 player modelers** who use the [Fast64 tool](https://github.com/Fast-64/fast64). 
 
 ## Why Was This Made?
 For *Ocarina of Time* and *Majora's Mask* modding scenes, true real-time physics mods have been an ongoing project. If a modeler wanted flowing hair, a moving coat, or dangling accessories, they usually had to fake the motion with basic tricks.
